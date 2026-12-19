@@ -10,6 +10,15 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   api-tests:
     runs-on: ubuntu-latest
@@ -31,12 +40,23 @@ jobs:
       - name: Run API automation tests
         run: |
           mkdir -p reports
-          pytest -v --html=reports/report.html --self-contained-html
+          pytest -v --html=reports/index.html --self-contained-html
 
-      - name: Upload HTML test report
-        if: always()
-        uses: actions/upload-artifact@v4
+      - name: Upload report for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: API-Automation-Test-Report
-          path: reports/report.html
-          if-no-files-found: ignore
+          path: reports
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    needs: api-tests
+
+    steps:
+      - name: Deploy report to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
