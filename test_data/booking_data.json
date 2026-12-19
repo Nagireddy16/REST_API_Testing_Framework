@@ -1,0 +1,26 @@
+
+{
+    "valid_booking": {
+        "firstname": "siva Nagireddy",
+        "lastname": "Tester",
+        "totalprice": 1500,
+        "depositpaid": true,
+        "bookingdates": {
+            "checkin": "2026-12-20",
+            "checkout": "2026-12-25"
+        },
+        "additionalneeds": "Breakfast"
+    },
+
+    "invalid_booking": {
+        "firstname": "",
+        "lastname": "",
+        "totalprice": -100,
+        "depositpaid": false,
+        "bookingdates": {
+            "checkin": "2026-12-25",
+            "checkout": "2026-12-20"
+        },
+        "additionalneeds": "None"
+    }
+}

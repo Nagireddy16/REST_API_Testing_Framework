@@ -1,0 +1,22 @@
+
+# Environment variables and secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+
+# Pytest cache
+.pytest_cache/
+
+# Generated reports and logs
+reports/
+logs/
+
+# IDE settings
+.vscode/
+.idea/
